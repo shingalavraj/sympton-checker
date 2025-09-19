@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="history-wrapper">
+        <h2 class="emoji">🧠 Your Health Timeline</h2>
+
+        {% if checks %}
+        <ul class="list-group">
+            {% for check in checks %}
+            <li class="list-group-item">
+                <strong>{{ check.checked_at|date:"Y-m-d H:i" }}</strong>
+                <span class="badge-condition">{{ check.result }}</span>
+                <small>📝 Symptoms: 
+                    {% for s in check.symptoms.all %}
+                        {{ s.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </small>
+            </li>
+            {% endfor %}
+        </ul>   
+        {% else %}
+        <p class="no-history">
+            🧊 No history yet.<br>
+            Your health journey starts here!
+        </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

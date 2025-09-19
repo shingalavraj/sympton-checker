@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static%}
+{% block content %}
+
+<!-- Carousel Section -->
+<div id="dashboardCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+    <div class="carousel-inner rounded shadow-lg">
+        <div class="carousel-item active">
+            <img src="{% static 'images/image1.jpg' %}" class="cimg d-block w-100" alt="Health Info 1">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Track Your Health</h5>
+                <p>Monitor your symptoms and health history easily.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="{% static 'images/image2.jpg' %}" class="cimg d-block w-100" alt="Health Info 2">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Stay Ahead of Illness</h5>
+                <p>Our AI-powered system helps detect early signs of illness.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="{% static 'images/image3.jpg' %}" class="cimg d-block w-100" alt="Health Info 3">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Connect With Us</h5>
+                <p>Reach out anytime for support and queries.</p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#dashboardCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#dashboardCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- Dashboard Section -->
+<div class="dashboard-wrapper">
+    <h2 class="welcome">Hello {{ user.username }} 👋</h2>
+    <p class="lead">Welcome to your dashboard. Here's what you can do:</p>
+
+    <div class="dashboard-cards">
+        <a href="{% url 'symptom_checker' %}" class="card-link">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Check Symptoms</h5>
+                    <p class="card-text">Enter symptoms and get potential diagnoses.</p>
+                </div>
+            </div>
+        </a>
+        <a href="{% url 'history' %}" class="card-link">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">View History</h5>
+                    <p class="card-text">See your previous symptom checks.</p>
+                </div>
+            </div>
+        </a>
+        <a href="{% url 'contact' %}" class="card-link">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Contact Us</h5>
+                    <p class="card-text">Need help? Reach out to our support team.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Info Row -->
+<div class="row mt-5 text-center">
+    <div class="col-md-4">
+        <h4>🧠 Smart Analysis</h4>
+        <p>Advanced symptom-checking using real-time AI models.</p>
+    </div>
+    <div class="col-md-4">
+        <h4>🔐 Privacy Focused</h4>
+        <p>Your data is encrypted and stored securely with you in control.</p>
+    </div>
+    <div class="col-md-4">
+        <h4>📅 24/7 Access</h4>
+        <p>Use the tool anytime from any device, no limits.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+user_id,timestamp,symptoms,predicted_condition
+1,2024-03-24 11:00:00,"Fever, Cough",Common Cold
+1,2024-04-10 15:30:00,"Fatigue, Headache",Migraine
+2,2024-03-20 09:15:00,Cough,Flu
